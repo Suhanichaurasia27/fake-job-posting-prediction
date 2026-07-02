@@ -256,7 +256,7 @@ export default function App() {
     setErrorMsg('');
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/predict', {
+      const response = await fetch('https://fake-job-posting-prediction.onrender.com/predict', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -277,7 +277,7 @@ export default function App() {
       setResult(data);
     } catch (err) {
       console.error(err);
-      setErrorMsg(`Failed to connect to backend server. Make sure FastAPI is running on http://127.0.0.1:8000. Error details: ${err.message}`);
+      setErrorMsg(`Failed to connect to backend server. Make sure FastAPI is running on https://fake-job-posting-prediction.onrender.com. Error details: ${err.message}`);
     } finally {
       setLoading(false);
     }
